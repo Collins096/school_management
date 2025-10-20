@@ -1,0 +1,229 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #007bff, #00d4ff);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated background overlay */
+    body::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 10%, transparent 11%);
+      background-size: 80px 80px;
+      animation: move 15s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes move {
+      0% { transform: translate(0,0); }
+      100% { transform: translate(40px, 40px); }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(15px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 50px;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .navbar h1 {
+      font-size: 1.6rem;
+      margin: 0;
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logout {
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: 0.3s ease;
+      box-shadow: 0 0 15px rgba(255, 75, 43, 0.4);
+    }
+
+    .logout:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 75, 43, 0.6);
+    }
+
+    /* Main container */
+    .dashboard-container {
+      position: relative;
+      z-index: 2;
+      margin-top: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .welcome-section {
+      max-width: 700px;
+      margin-bottom: 60px;
+    }
+
+    .welcome-section h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .welcome-section p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.1rem;
+    }
+
+    /* Cards Section */
+    .card-container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      max-width: 1000px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      border-radius: 20px;
+      width: 280px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      background: rgba(255,255,255,0.25);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .card a {
+      display: inline-block;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      color: #000;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .card a:hover {
+      background: linear-gradient(135deg, #38f9d7, #43e97b);
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .card-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top Navbar -->
+  <div class="navbar">
+    <h1>🏫 My School</h1>
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="dashboard-container">
+    <div class="welcome-section">
+      <h2>Hello, {{ user.username }} 👋</h2>
+      <p>Welcome to your <strong>Student Dashboard</strong>. Manage your learning, track progress, and stay informed — all in one place.</p>
+    </div>
+
+    <div class="card-container">
+      <div class="card">
+        <h3>📘 My Courses</h3>
+        <p>Access all your enrolled subjects, assignments, and grades in one convenient space.</p>
+        <a href="{% url 'student_courses' %}" class="btn">View Courses</a>
+      </div>
+    </div>    
+
+      <div class="card">
+        <h3>📅 My Schedule</h3>
+        <p>Plan ahead — check your class timetable, upcoming sessions, and important academic events.</p>
+        <a href="#">View Schedule</a>
+      </div>
+
+      <div class="card">
+        <h3>📣 Announcements</h3>
+        <p>Stay informed about new updates, news, and events happening at your school.</p>
+        <a href="{% url 'student_announcements_list' %}">View Updates</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 My School. All rights reserved.</footer>
+</body>
+</html>

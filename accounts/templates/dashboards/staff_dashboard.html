@@ -1,0 +1,314 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Staff Dashboard{% endblock %}
+{% block page_class %}container-fluid mt-5 pt-4{% endblock %}
+{% block content %}
+<style>
+/* ====== GLOBAL ====== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #002244, #0044cc);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ====== NAVBAR ====== */
+.navbar-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: rgba(0, 0, 60, 0.9);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  z-index: 1000;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.navbar-title {
+  font-size: 1.8rem;
+  color: #f8f9fa;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.welcome-text {
+  color: #f1f1f1;
+  font-weight: 500;
+}
+
+/* ====== SIDEBAR ====== */
+.sidebar {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 260px;
+  height: calc(100vh - 70px);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 25px 0;
+  overflow-y: auto;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar h3 {
+  text-align: center;
+  color: #f1f1f1;
+  font-size: 1.3rem;
+  margin-bottom: 25px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar ul li a {
+  display: block;
+  padding: 12px 30px;
+  color: #cfd8dc;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.sidebar ul li a:hover {
+  background: #007bff;
+  color: #fff;
+  border-radius: 30px 0 0 30px;
+  padding-left: 40px;
+}
+
+/* Logout button inside sidebar */
+.sidebar .logout-btn {
+  display: block;
+  background: #ff4757;
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 30px;
+  margin: 20px 30px;
+  border-radius: 25px;
+  text-align: center;
+  font-weight: 600;
+  transition: all 0.3s ease-in-out;
+}
+
+.sidebar .logout-btn:hover {
+  background: #ff6b81;
+  transform: translateY(-3px);
+}
+
+/* ====== MAIN DASHBOARD ====== */
+.dashboard-container {
+  margin-left: 260px;
+  margin-top: 100px;
+  padding: 40px 20px;
+}
+
+/* ====== DASHBOARD HEADER ====== */
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.dashboard-header h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.dashboard-header p {
+  color: #d0d8ff;
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ====== CARD GRID ====== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 35px;
+  justify-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card-custom {
+  background: rgba(255, 255, 255, 0.95);
+  color: #222;
+  border-radius: 20px;
+  padding: 30px 25px;
+  text-align: center;
+  width: 100%;
+  max-width: 340px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-custom:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.card-custom h3 {
+  color: #003f88;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+}
+
+.card-custom p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.card-custom a {
+  text-decoration: none;
+  background: #0044cc;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.card-custom a:hover {
+  background: #007bff;
+}
+
+/* ====== FOOTER ====== */
+.footer {
+  text-align: center;
+  margin-top: 70px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    box-shadow: none;
+  }
+
+  .dashboard-container {
+    margin-left: 0;
+    margin-top: 120px;
+    padding: 20px;
+  }
+}
+</style>
+
+<!-- ====== NAVBAR ====== -->
+<div class="navbar-custom">
+  <h1 class="navbar-title">🏫 MySchool Portal</h1>
+  <div class="navbar-right">
+    <span class="welcome-text">Welcome, {{ user.username }}</span>
+  </div>
+</div>
+
+<!-- ====== SIDEBAR ====== -->
+<div class="sidebar">
+  <div>
+    <h3>Staff Menu</h3>
+    <ul>
+      <li><a href="#">🏫 School Management</a></li>
+      <li><a href="#">👥 User Accounts</a></li>
+      <li><a href="#">💰 Finance</a></li>
+      <li><a href="#">🗓 Timetable</a></li>
+      <li><a href="#">📊 Reports</a></li>
+      <li><a href="#">📁 Documents</a></li>
+      <li><a href="#">📢 Announcements</a></li>
+      <li><a href="#">⚙️ Settings</a></li>
+      <li><a href="#">❓ Help Center</a></li>
+    </ul>
+  </div>
+
+  <!-- Logout button inside sidebar -->
+  <a href="{% url 'logout' %}" class="logout-btn">🚪 Logout</a>
+</div>
+
+<!-- ====== MAIN CONTENT ====== -->
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h2>Welcome, {{ user.username }} 🧑‍💼</h2>
+    <p>You’re logged in as a <strong>Staff Member</strong>. Access tools and manage school operations below.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card-custom">
+      <h3>🏫 Units/Courses Management</h3>
+      <p>Manage and Approve Students efficiently.</p>
+      <a href="{% url 'staff_courses' %}">Open Management</a>
+    </div>
+
+    <div class="card-custom">
+      <h3>👥 User Accounts</h3>
+      <p>Create, edit, or remove student and teacher accounts securely.</p>
+      <a href="{% url 'view_users' %}">Manage Users</a>
+    </div>
+
+    <div class="card-custom">
+      <h3>💰 Finance</h3>
+      <p>Monitor school expenses, payroll, and student fees transparently.</p>
+      <a href="#">View Finances</a>
+    </div>
+
+    <div class="card-custom">
+      <h3>🗓 Timetable</h3>
+      <p>Plan, view, and adjust class schedules and meeting times.</p>
+      <a href="#">View Timetable</a>
+    </div>
+
+    <div class="card-custom">
+      <h3>📊 Reports</h3>
+      <p>Generate academic, attendance, and performance analytics easily.</p>
+      <a href="#">Generate Reports</a>
+    </div>
+
+    <div class="card-custom">
+      <h3>📁 Documents</h3>
+      <p>Upload, store, and share essential administrative documents.</p>
+      <a href="#">Manage Documents</a>
+    </div>
+
+    <div class="card-custom">
+      <h3>📢 Announcements</h3>
+      <p>Post or review important updates and notifications for all users.</p>
+      <a href="{% url 'add_announcement' %}">Post Updates</a>
+    </div>
+    
+
+    <div class="card-custom">
+      <h3>⚙️ Settings</h3>
+      <p>Adjust your dashboard preferences and account configurations.</p>
+      <a href="#">Open Settings</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2025 MySchool Portal — Empowering Education Digitally.
+  </div>
+</div>
+{% endblock %}

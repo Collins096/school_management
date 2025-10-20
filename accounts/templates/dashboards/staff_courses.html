@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Staff Dashboard - Course Approvals{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">📘 Course Approval Dashboard</h2>
+
+    {% if registrations %}
+        <div class="card shadow-sm p-3 mb-4">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reg in registrations %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ reg.student.username }}</td>
+                            <td>{{ reg.course.name }}</td>
+                            <td>
+                                {% if reg.course.category == "STEM" %}
+                                    <span class="badge bg-primary">STEM</span>
+                                {% elif reg.course.category == "Humanities" %}
+                                    <span class="badge bg-success">Humanities</span>
+                                {% elif reg.course.category == "Arts" %}
+                                    <span class="badge bg-warning text-dark">Arts</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ reg.course.category }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if reg.approved %}
+                                    <span class="badge bg-success">Approved</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if not reg.approved %}
+                                    <a href="{% url 'approve_course' reg.id %}" class="btn btn-sm btn-success me-2">Approve</a>
+                                    <a href="{% url 'reject_course' reg.id %}" class="btn btn-sm btn-danger">Reject</a>
+                                {% else %}
+                                    <span class="text-muted">No action required</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center shadow-sm">
+            🎓 No course registration requests pending approval.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

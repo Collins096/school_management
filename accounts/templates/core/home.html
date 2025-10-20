@@ -1,0 +1,289 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to GreenHill Academy</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f8f9fa;
+    }
+
+    .navbar-brand {
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    /* Hero Section with background image */
+    .hero-section {
+      position: relative;
+      padding: 6rem 0;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(0,0,50,0.4) 0%, rgba(0,100,150,0.4) 100%),
+                  url("{% static 'images/school_hero.jpg' %}") no-repeat center center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 60vh;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: 1;
+    }
+
+    .hero-section .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #FFD700;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+
+    .hero-section p {
+      font-size: 1.25rem;
+      color: #FFFACD;
+      font-weight: 500;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: #0d6efd;
+      text-align: center;
+    }
+
+    /* Course Cards with different colors */
+    .card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      color: #fff;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+    }
+
+    /* Different colors for each card */
+    .card-math {
+      background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    }
+
+    .card-arts {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    }
+
+    .card-tech {
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+    }
+
+    .card-body h5 {
+      font-weight: 700;
+    }
+
+    .card-body p {
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .card-body .btn {
+      background-color: rgba(255,255,255,0.9);
+      color: #000;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .card-body .btn:hover {
+      background-color: #fff;
+      color: #0d6efd;
+    }
+
+    .card img {
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      filter: brightness(0.85);
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: #0d6efd;
+    }
+
+    footer p {
+      margin: 0;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center mx-auto" href="#">
+      <img src="{% static 'images/logo.jpg' %}" alt="GreenHill Logo" 
+           style="height: 40px; width: 40px; margin-right: 10px; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.3);">
+      GreenHill Academy
+    </a>
+    <div class="ms-auto d-none d-lg-flex">
+      <a href="{% url 'login' %}?role=student" class="btn btn-light btn-sm me-2">Student Login</a>
+      <a href="{% url 'login' %}?role=teacher" class="btn btn-light btn-sm me-2">Teacher Login</a>
+      <a href="{% url 'login' %}?role=staff" class="btn btn-warning btn-sm">Staff Login</a>
+    </div>
+  </div>
+</nav>
+
+
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content container">
+      <h1>Welcome to GreenHill Academy!</h1>
+      <p>Inspiring young minds to achieve excellence in academics, creativity, and leadership.</p>
+      <a href="#courses" class="btn btn-light btn-lg mt-4">Explore Courses</a>
+    </div>
+  </section>
+
+<!-- Mission & Vision -->
+<section class="container mt-5">
+  <h2 class="section-title">Our Mission & Vision</h2>
+  <div class="row text-center">
+    <!-- Mission Card -->
+    <div class="col-md-6 mb-4">
+      <div class="p-5 rounded-4 shadow mission-card" style="background: #f9f0ff; border: 3px solid #b57edc; transition: transform 0.3s, box-shadow 0.3s;">
+        <div class="mb-3" style="font-size: 2.5rem;">🚀</div>
+        <h4 class="fw-bold mb-3" style="color: #7b2cbf;">Our Mission</h4>
+        <p style="color: #5a189a; font-weight: 500; font-size: 1.1rem;">
+          To ignite curiosity, foster creativity, and empower students to become visionary leaders in academics and beyond.
+        </p>
+      </div>
+    </div>
+
+    <!-- Vision Card -->
+    <div class="col-md-6 mb-4">
+      <div class="p-5 rounded-4 shadow vision-card" style="background: #e0f7fa; border: 3px solid #00bcd4; transition: transform 0.3s, box-shadow 0.3s;">
+        <div class="mb-3" style="font-size: 2.5rem;">🌟</div>
+        <h4 class="fw-bold mb-3" style="color: #007c91;">Our Vision</h4>
+        <p style="color: #006064; font-weight: 500; font-size: 1.1rem;">
+          To become a beacon of excellence, nurturing innovative, responsible, and globally competent citizens.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mission-card:hover, .vision-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+  }
+
+  .mission-card p, .vision-card p {
+    line-height: 1.6;
+  }
+</style>
+
+
+
+  <!-- Courses Section -->
+  <section class="container mt-5" id="courses">
+    <h2 class="section-title">Our Courses</h2>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card card-math shadow-sm">
+          <img src="{% static 'images/course1.jpg' %}" class="card-img-top" alt="Mathematics & Sciences">
+          <div class="card-body text-center">
+            <h5 class="card-title">📐 Mathematics & Sciences</h5>
+            <p class="card-text">Comprehensive STEM education to enhance analytical and problem-solving skills.</p>
+            <a href="#" class="btn btn-sm mt-2">Learn More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card card-arts shadow-sm">
+          <img src="{% static 'images/course2.jpg' %}" class="card-img-top" alt="Arts & Humanities">
+          <div class="card-body text-center">
+            <h5 class="card-title">🎨 Arts & Humanities</h5>
+            <p class="card-text">Encouraging creativity, critical thinking, and cultural awareness.</p>
+            <a href="#" class="btn btn-sm mt-2">Learn More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card card-tech shadow-sm">
+          <img src="{% static 'images/course3.jpg' %}" class="card-img-top" alt="Computer Science & Technology">
+          <div class="card-body text-center">
+            <h5 class="card-title">💻 Computer Science & Technology</h5>
+            <p class="card-text">Equipping students with modern IT skills and digital literacy.</p>
+            <a href="#" class="btn btn-sm mt-2">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="container mt-5">
+    <h2 class="section-title">Gallery</h2>
+    <div class="row gallery">
+      <div class="col-md-4 mb-4">
+        <img src="{% static 'images/gallery1.jpg' %}" alt="Gallery 1">
+        <p class="text-center fw-semibold">Science Lab Activities</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <img src="{% static 'images/gallery2.jpg' %}" alt="Gallery 2">
+        <p class="text-center fw-semibold">Student Sports Day</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <img src="{% static 'images/gallery3.jpg' %}" alt="Gallery 3">
+        <p class="text-center fw-semibold">Art & Culture Fest</p>
+      </div>
+      <div class="col-md-6 mb-4">
+        <img src="{% static 'images/gallery4.jpg' %}" alt="Gallery 4">
+        <p class="text-center fw-semibold">Library & Learning</p>
+      </div>
+      <div class="col-md-6 mb-4">
+        <img src="{% static 'images/gallery5.jpg' %}" alt="Gallery 5">
+        <p class="text-center fw-semibold">Community Service Activities</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-white text-center py-4 mt-5">
+    <p>&copy; {% now "Y" %} GreenHill Academy. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

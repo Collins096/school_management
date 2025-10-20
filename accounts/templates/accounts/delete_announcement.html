@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5 col-md-6 text-center">
+  <h4 class="fw-bold text-danger mb-4">⚠️ Delete Announcement</h4>
+  <p>Are you sure you want to delete "<strong>{{ announcement.title }}</strong>"?</p>
+
+  <form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'announcements_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</div>
+{% endblock %}

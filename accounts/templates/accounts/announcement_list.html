@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <h3 class="fw-bold text-primary mb-4">📣 Announcements</h3>
+
+  {% if user.is_staff or user.role == 'staff' %}
+    <a href="{% url 'add_announcement' %}" class="btn btn-success mb-3">➕ Add Announcement</a>
+  {% endif %}
+
+  {% for ann in announcements %}
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title fw-bold">{{ ann.title }}</h5>
+        <p class="card-text">{{ ann.message }}</p>
+        <small class="text-muted">Posted by {{ ann.posted_by.username }} — {{ ann.created_at|date:"M d, Y h:i A" }}</small>
+
+        {% if user.is_staff or user.role == 'staff' %}
+          <div class="mt-2">
+            <a href="{% url 'edit_announcement' ann.id %}" class="btn btn-sm btn-warning">Edit</a>
+            <a href="{% url 'delete_announcement' ann.id %}" class="btn btn-sm btn-danger">Delete</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <p>No announcements yet.</p>
+  {% endfor %}
+
+  <a href="{% url 'staff_dashboard' %}" class="btn btn-secondary mt-3">← Back</a>
+</div>
+{% endblock %}
